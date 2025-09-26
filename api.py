@@ -26,17 +26,17 @@ app.config['ENV'] = 'production'
 app.config['DEBUG'] = False
 app.config['TESTING'] = False
 
-# Model paths
+# Model paths (relative for production)
 MODEL_PATHS = {
-    'earthquake': r'C:\Users\User\OneDrive\Desktop\final\models\earthquake_model.pkl',
-    'flood': r'C:\Users\User\OneDrive\Desktop\final\models\flood_prediction_model.joblib',
-    'tsunami': r'C:\Users\User\OneDrive\Desktop\final\models\tsunami_model.pkl',
-    'hurricane': r'C:\Users\User\OneDrive\Desktop\final\models\hurricane_prediction_model.joblib'
+    'earthquake': os.path.join('models', 'earthquake_model.pkl'),
+    'flood': os.path.join('models', 'flood_prediction_model.joblib'),
+    'tsunami': os.path.join('models', 'tsunami_model.pkl'),
+    'hurricane': os.path.join('models', 'hurricane_prediction_model.joblib')
 }
 
-# Additional feature files
+# Additional feature files (relative for production)
 FEATURE_PATHS = {
-    'tsunami': r'C:\Users\User\OneDrive\Desktop\final\TsunamiDetection\tsunami_features.pkl'
+    'tsunami': os.path.join('TsunamiDetection', 'tsunami_features.pkl')
 }
 
 # State mappings for flood prediction
@@ -481,7 +481,7 @@ def predict_hurricane():
         
         # Load the feature names that the model expects
         try:
-            feature_names = joblib.load('hurricanePrediction/hurricane_model_features.joblib')
+            feature_names = joblib.load(os.path.join('hurricanePrediction', 'hurricane_model_features.joblib'))
             print(f"[HURRICANE] Loaded feature names: {feature_names}")
         except:
             # Fallback feature names if file not found
